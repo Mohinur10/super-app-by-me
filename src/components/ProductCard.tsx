@@ -16,7 +16,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const { mutate: toggleFavorite, isPending } = useToggleFavorite();
   
   const market = markets.find((m: any) => m.id === product.market_id);
-  const isFav = favorites.some((f: any) => f.product_id === product.id || f.id === product.id);
+  const isFav = favorites.some((f: any) => f.product_id === product.id || f.id === product.id || f.product?.id === product.id);
 
   return (
     <div 

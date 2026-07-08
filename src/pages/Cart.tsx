@@ -26,6 +26,9 @@ export const Cart: React.FC = () => {
 
   const handleConfirmPayment = async (method: 'cash' | 'card') => {
     try {
+      if (method === 'card') {
+        alert("Siz Payme/Click tizimiga yo'naltirilyapsiz...");
+      }
       await createOrder({
         items: items.map(item => ({
           product_id: item.product.id,
@@ -35,7 +38,7 @@ export const Cart: React.FC = () => {
         total_price: totalPrice,
         payment_method: method
       });
-      alert("To'lov muvaffaqiyatli amalga oshirildi va buyurtmangiz qabul qilindi!");
+      alert(method === 'card' ? "To'lov Payme orqali muvaffaqiyatli qabul qilindi!" : "Buyurtmangiz qabul qilindi! Kuryerga naqd pul orqali to'laysiz.");
       clearCart();
       setShowPayment(false);
       navigate('/');
