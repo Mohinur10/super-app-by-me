@@ -36,10 +36,10 @@ export const fetchMarkets = async (): Promise<Market[]> => {
       id: '1', title: 'Bloom', description: '', img: 'https://ui-avatars.com/api/?name=Bloom&background=ff4d4f&color=fff&rounded=true&bold=true', banner: '', url: '', slug: '', rating: 5, total_products: 100, country_id: '', provider_id: '', category_ids: [], order: 1, meta_data: {}, is_active: true, created_at: '', updated_at: ''
     },
     {
-      id: '2', title: 'Korzinka', description: '', img: 'https://cdn.payme.uz/merchants/21c4b78996fe118a803e05a2e584f03a276b5c3d.png', banner: '', url: '', slug: '', rating: 5, total_products: 100, country_id: '', provider_id: '', category_ids: [], order: 2, meta_data: {}, is_active: true, created_at: '', updated_at: ''
+      id: '2', title: 'Korzinka', description: '', img: 'https://ui-avatars.com/api/?name=Korzinka&background=e11d48&color=fff&rounded=true&bold=true', banner: '', url: '', slug: '', rating: 5, total_products: 100, country_id: '', provider_id: '', category_ids: [], order: 2, meta_data: {}, is_active: true, created_at: '', updated_at: ''
     },
     {
-      id: '3', title: 'Uzum', description: '', img: 'https://images.uzum.uz/cg2uulnhj8j9g699g300/original.jpg', banner: '', url: '', slug: '', rating: 5, total_products: 100, country_id: '', provider_id: '', category_ids: [], order: 3, meta_data: {}, is_active: true, created_at: '', updated_at: ''
+      id: '3', title: 'Uzum', description: '', img: 'https://ui-avatars.com/api/?name=Uzum&background=7e22ce&color=fff&rounded=true&bold=true', banner: '', url: '', slug: '', rating: 5, total_products: 100, country_id: '', provider_id: '', category_ids: [], order: 3, meta_data: {}, is_active: true, created_at: '', updated_at: ''
     },
     {
       id: '4', title: 'Safia', description: '', img: 'https://ui-avatars.com/api/?name=Safia&background=fadb14&color=fff&rounded=true&bold=true', banner: '', url: '', slug: '', rating: 5, total_products: 100, country_id: '', provider_id: '', category_ids: [], order: 4, meta_data: {}, is_active: true, created_at: '', updated_at: ''
@@ -78,8 +78,33 @@ export interface Branch {
 }
 
 export const fetchBranches = async (): Promise<Branch[]> => {
-  const response = await client.get<any, { data: Branch[] }>('/branches?limit=100');
-  return response.data || [];
+  const HARDCODED_BRANCHES: Branch[] = [
+    {
+      id: 'b1', is_hq: false, title: { uz: 'Bloom — Chilonzor' }, img: '', banner: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&q=80', address: { uz: 'Toshkent shahar, Chilonzor tumani, 5-mavze, 12-uy' }, is_active: true
+    },
+    {
+      id: 'b2', is_hq: false, title: { uz: 'Korzinka — Qoratosh' }, img: '', banner: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80', address: { uz: 'Toshkent shahar, Shayxontohur tumani, Qoratosh ko\'chasi, 5A' }, is_active: true
+    },
+    {
+      id: 'b3', is_hq: false, title: { uz: 'Uzum — Yunusobod' }, img: '', banner: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80', address: { uz: 'Toshkent shahar, Yunusobod tumani, 19-mavze, 45-uy' }, is_active: true
+    },
+    {
+      id: 'b4', is_hq: false, title: { uz: 'Safia — Mirzo Ulug\'bek' }, img: '', banner: 'https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?auto=format&fit=crop&q=80', address: { uz: 'Toshkent shahar, Mirzo Ulug\'bek tumani, Mustaqillik shoh ko\'chasi' }, is_active: true
+    },
+    {
+      id: 'b5', is_hq: false, title: { uz: 'Alif Shop — Sergeli' }, img: '', banner: 'https://images.unsplash.com/photo-1555529771-835f59bfc50c?auto=format&fit=crop&q=80', address: { uz: 'Toshkent shahar, Sergeli tumani, Yangi Sergeli ko\'chasi' }, is_active: true
+    }
+  ];
+
+  try {
+    const response = await client.get<any, { data: Branch[] }>('/branches?limit=100');
+    if (response && response.data && response.data.length > 0) {
+      return HARDCODED_BRANCHES;
+    }
+    return HARDCODED_BRANCHES;
+  } catch {
+    return HARDCODED_BRANCHES;
+  }
 };
 
 export const useBranches = () => {

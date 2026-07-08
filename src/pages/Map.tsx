@@ -163,9 +163,17 @@ export const MapPage: React.FC = () => {
               </div>
               <div>
                 <div className="text-sm font-medium text-white mb-1">Ish vaqti</div>
-                <div className="flex items-center space-x-2 text-white text-sm">
+                <div className="flex items-center space-x-2 text-white text-sm mb-4">
                   <div className="w-2 h-2 rounded-full bg-[#198754]" />
-                  <span>08:00 - 23:00</span>
+                  <span>10:00:00 - 23:00:00</span>
+                </div>
+              </div>
+              
+              <div>
+                <div className="text-sm font-medium text-white mb-2">Aloqa</div>
+                <div className="flex items-center justify-between bg-[#2C2C2E] p-3 rounded-xl text-white text-sm hover:bg-[#3C3C3E] cursor-pointer transition-colors">
+                  <span>+998712030020</span>
+                  <ChevronRight size={16} className="text-muted" />
                 </div>
               </div>
             </div>
