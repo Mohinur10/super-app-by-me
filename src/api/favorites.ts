@@ -27,12 +27,13 @@ export const useToggleFavorite = () => {
       } catch {
         // Fallback for presentation
         const localFavs = JSON.parse(localStorage.getItem('local_favorites') || '[]');
-        const existing = localFavs.find((f: any) => f.product?.id === productId);
-        if (existing) {
-          localStorage.setItem('local_favorites', JSON.stringify(localFavs.filter((f: any) => f.product?.id !== productId)));
+        const isExisting = localFavs.some((f: any) => f.product_id === productId || f.id === productId || f.product?.id === productId);
+        
+        if (isExisting) {
+          const newFavs = localFavs.filter((f: any) => f.product_id !== productId && f.id !== productId && f.product?.id !== productId);
+          localStorage.setItem('local_favorites', JSON.stringify(newFavs));
         } else {
-          // Add a dummy favorite object
-          localFavs.push({ product: { id: productId } });
+          localFavs.push({ product_id: productId });
           localStorage.setItem('local_favorites', JSON.stringify(localFavs));
         }
       }
