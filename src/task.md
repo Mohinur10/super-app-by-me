@@ -1,0 +1,18 @@
+- `[/]` 1. **Stories Fix**:
+  - Update `Home.tsx` to map over `markets` data for story circles.
+  - Fix `onClick` to set `setActiveStoryIndex(index)` to open the `StoriesModal`.
+- `[ ]` 2. **Favorites Auth Fix**:
+  - Remove `AuthModal` from `ProductCard.tsx` and `ProductDetail.tsx`.
+  - Let `toggleFavorite` fail naturally if unauthorized.
+- `[ ]` 3. **Language Fix**:
+  - Utilize `LanguageContext.tsx` to actually translate UI components (simple dictionary) or at least fix the context behavior.
+- `[ ]` 4. **Addresses Pages**:
+  - Create `AddressesPage.tsx` with empty state (Image 1).
+  - Create Add Address view/modal (Image 2).
+- `[ ]` 5. **Family Pages**:
+  - Create `FamilyPage.tsx` with empty state (Image 4).
+  - Create Add Family modal (Image 5).
+- `[ ]` 6. **Profile Linkages**:
+  - Update `Profile.tsx` menu items to navigate to the new routes.
+- `[ ]` 7. **App.tsx Routing**:
+  - Add routes for `/profile/addresses` and `/profile/family`.

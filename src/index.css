@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #121212;
+  --color-surface: #1E1E1E;
+  --color-card: #1C1C1E;
+  --color-primary: #198754;
+  --color-primary-dark: #0F5132;
+  --color-border: #2C2C2E;
+  --color-muted: #8E8E93;
+}
+
+body {
+  background-color: var(--color-background);
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar to match mobile app feel */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
