@@ -117,7 +117,14 @@ export const Profile: React.FC = () => {
         </div>
 
         {/* Logout Button */}
-        <div className="bg-surface rounded-2xl p-4 flex items-center justify-center cursor-pointer active:bg-[#252528] transition-colors mt-6 shadow-sm">
+        <div 
+          onClick={() => {
+            if (window.confirm("Rostdan ham hisobdan chiqmoqchimisiz?")) {
+              navigate('/');
+            }
+          }}
+          className="bg-surface rounded-2xl p-4 flex items-center justify-center cursor-pointer active:bg-[#252528] transition-colors mt-6 shadow-sm"
+        >
           <span className="text-white font-bold text-[15px]">Chiqish</span>
         </div>
 

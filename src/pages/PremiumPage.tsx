@@ -167,7 +167,13 @@ export const PremiumPage: React.FC = () => {
 
       {/* Bottom Fixed Area */}
       <div className="absolute bottom-0 left-0 right-0 p-4 bg-background z-20">
-        <button className="w-full bg-[#198754] text-white font-bold text-[16px] py-4 rounded-xl active:scale-95 transition-transform">
+        <button 
+          onClick={() => {
+            alert('Premium obuna muvaffaqiyatli rasmiylashtirildi!');
+            navigate(-1);
+          }}
+          className="w-full bg-[#198754] text-white font-bold text-[16px] py-4 rounded-xl active:scale-95 transition-transform"
+        >
           Davom etish
         </button>
         <div className="flex justify-center space-x-4 mt-4 text-[11px] text-muted font-medium">

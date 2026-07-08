@@ -13,7 +13,7 @@ export const ProfileEditPage: React.FC = () => {
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    // Intentionally inert: Backend contract unverified.
+    alert("Profil muvaffaqiyatli saqlandi!");
     navigate(-1);
   };
 

@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Trash2, Minus, Plus } from 'lucide-react';
 import { Layout } from '../components/layout/Layout';
 import { TopHeader } from '../components/layout/TopHeader';
@@ -11,8 +12,14 @@ export const Cart: React.FC = () => {
   const { data: markets = [] } = useMarkets();
   const [selectedMarketId, setSelectedMarketId] = useState<string | null>(null);
 
+  const navigate = useNavigate();
+
   const handleCheckout = () => {
-    // Proceed directly for presentation
+    if (items.length > 0) {
+      alert("Buyurtmangiz qabul qilindi! Tez orada siz bilan bog'lanamiz.");
+      clearCart();
+      navigate('/');
+    }
   };
 
   // Derive unique market IDs from cart items

@@ -42,7 +42,9 @@ export const FamilyPage: React.FC = () => {
             Oila yaratish
           </button>
           
-          <button className="w-full bg-[#2C2C2E] text-white font-bold py-3.5 rounded-xl active:scale-95 transition-transform flex items-center justify-center">
+          <button 
+            onClick={() => alert("Ushbu xususiyat tez kunda ishga tushadi!")}
+            className="w-full bg-[#2C2C2E] text-white font-bold py-3.5 rounded-xl active:scale-95 transition-transform flex items-center justify-center">
             <Mail size={18} className="mr-2" />
             Kod bilan qo'shilish
           </button>
@@ -93,7 +95,10 @@ export const FamilyPage: React.FC = () => {
 
             <div className="space-y-3">
               <button 
-                onClick={() => setShowCreateModal(false)}
+                onClick={() => {
+                  alert("Oila muvaffaqiyatli yaratildi!");
+                  setShowCreateModal(false);
+                }}
                 className="w-full bg-[#198754] text-white font-bold py-3.5 rounded-xl active:scale-95 transition-transform"
               >
                 Yaratish

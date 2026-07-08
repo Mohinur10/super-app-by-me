@@ -186,7 +186,9 @@ export const MapPage: React.FC = () => {
                 <MapPin size={18} />
                 <span>Yo'nalish</span>
               </button>
-              <button className="w-full bg-[#2C2C2E] text-white font-bold py-3 rounded-xl flex items-center justify-center space-x-2 active:scale-[0.98] transition-transform">
+              <button 
+                onClick={() => alert("Ushbu xususiyat tez kunda ishga tushadi!")}
+                className="w-full bg-[#2C2C2E] text-white font-bold py-3 rounded-xl flex items-center justify-center space-x-2 active:scale-[0.98] transition-transform">
                 <ExternalLink size={18} />
                 <span>Ulashish</span>
               </button>
