@@ -4,8 +4,6 @@ import { Layout } from '../components/layout/Layout';
 import { TopHeader } from '../components/layout/TopHeader';
 import { useCart } from '../context/CartContext';
 import { useMarkets } from '../api/markets';
-import { useAuthStatus } from '../api/auth';
-import { AuthModal } from '../components/AuthModal';
 import clsx from 'clsx';
 
 export const Cart: React.FC = () => {

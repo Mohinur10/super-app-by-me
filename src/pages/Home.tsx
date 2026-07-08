@@ -2,25 +2,21 @@ import React, { useState, useEffect } from 'react';
 import { Search, QrCode, Heart, Bell } from 'lucide-react';
 import { Layout } from '../components/layout/Layout';
 import { useProducts } from '../api/products';
-import { useMarkets, useBanners } from '../api/markets';
+import { useMarkets } from '../api/markets';
 import { useStories } from '../api/stories';
 import { ProductCard } from '../components/ProductCard';
 import { StoriesModal } from '../components/StoriesModal';
 import { QRScannerModal } from '../components/QRScannerModal';
-import { AuthModal } from '../components/AuthModal';
-import { useAuthStatus } from '../api/auth';
 import { useNavigate } from 'react-router-dom';
 
 export const Home: React.FC = () => {
   const navigate = useNavigate();
   const { data: products = [], isLoading: productsLoading } = useProducts();
   const { data: markets = [] } = useMarkets();
-  const { data: banners = [] } = useBanners();
   const { data: stories = [] } = useStories();
   
   const [search, setSearch] = useState('');
   const [showQRScanner, setShowQRScanner] = useState(false);
-  const { isAuthenticated } = useAuthStatus();
   const [placeholderText, setPlaceholderText] = useState('');
   const [activeStoryIndex, setActiveStoryIndex] = useState<number | null>(null);
   

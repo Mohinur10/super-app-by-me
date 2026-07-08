@@ -1,4 +1,4 @@
-import { apiClient } from './client';
+import { apiClient as client } from './client';
 import { useQuery } from '@tanstack/react-query';
 
 export interface Market {
@@ -31,7 +31,7 @@ export interface MarketsResponse {
 }
 
 export const fetchMarkets = async (): Promise<Market[]> => {
-  const response = await apiClient.get<any, MarketsResponse>('/markets?q=all');
+  const response = await client.get<any, MarketsResponse>('/markets?q=all');
   return response.data.markets || [];
 };
 
@@ -53,7 +53,7 @@ export interface Branch {
 }
 
 export const fetchBranches = async (): Promise<Branch[]> => {
-  const response = await apiClient.get<any, { data: Branch[] }>('/branches?limit=100');
+  const response = await client.get<any, { data: Branch[] }>('/branches?limit=100');
   return response.data || [];
 };
 
@@ -71,7 +71,7 @@ export interface Banner {
 }
 
 export const fetchBanners = async (): Promise<Banner[]> => {
-  const response = await apiClient.get<any, { data: Banner[] }>('/banners');
+  const response = await client.get<any, { data: Banner[] }>('/banners');
   return response.data || [];
 };
 
@@ -82,7 +82,7 @@ export const useBanners = () => {
       try {
         const { data } = await client.get<any, { data: Banner[] }>('/banners');
         return data || [];
-      } catch (err) {
+      } catch {
         // Fallback for presentation
         return [
           {

@@ -23,7 +23,7 @@ export const useStories = () => {
       try {
         const { data } = await client.get<{ data: Story[] }>('/stories');
         return data.data;
-      } catch (err) {
+      } catch {
         // Fallback: Return dummy stories from markets or generic
         return [
           {

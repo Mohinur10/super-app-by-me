@@ -8,7 +8,7 @@ export const useFavorites = () => {
       try {
         const { data } = await client.get('/favorites');
         return data.data || [];
-      } catch (err) {
+      } catch {
         const localFavs = localStorage.getItem('local_favorites');
         return localFavs ? JSON.parse(localFavs) : [];
       }
@@ -24,7 +24,7 @@ export const useToggleFavorite = () => {
     mutationFn: async (productId: string) => {
       try {
         await client.post('/favorites', { product_id: productId });
-      } catch (err) {
+      } catch {
         // Fallback for presentation
         const localFavs = JSON.parse(localStorage.getItem('local_favorites') || '[]');
         const existing = localFavs.find((f: any) => f.product?.id === productId);
