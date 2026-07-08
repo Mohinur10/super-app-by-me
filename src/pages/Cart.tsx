@@ -5,20 +5,42 @@ import { Layout } from '../components/layout/Layout';
 import { TopHeader } from '../components/layout/TopHeader';
 import { useCart } from '../context/CartContext';
 import { useMarkets } from '../api/markets';
+import { useCreateOrder } from '../api/orders';
+import { PaymentModal } from '../components/PaymentModal';
 import clsx from 'clsx';
 
 export const Cart: React.FC = () => {
   const { items, updateQuantity, clearCart, totalPrice } = useCart();
   const { data: markets = [] } = useMarkets();
   const [selectedMarketId, setSelectedMarketId] = useState<string | null>(null);
+  const [showPayment, setShowPayment] = useState(false);
 
   const navigate = useNavigate();
+  const { mutateAsync: createOrder, isPending } = useCreateOrder();
 
   const handleCheckout = () => {
     if (items.length > 0) {
-      alert("Buyurtmangiz qabul qilindi! Tez orada siz bilan bog'lanamiz.");
+      setShowPayment(true);
+    }
+  };
+
+  const handleConfirmPayment = async (method: 'cash' | 'card') => {
+    try {
+      await createOrder({
+        items: items.map(item => ({
+          product_id: item.product.id,
+          quantity: item.quantity,
+          price: item.product.price
+        })),
+        total_price: totalPrice,
+        payment_method: method
+      });
+      alert("To'lov muvaffaqiyatli amalga oshirildi va buyurtmangiz qabul qilindi!");
       clearCart();
+      setShowPayment(false);
       navigate('/');
+    } catch {
+      alert("Xatolik yuz berdi. Iltimos qaytadan urinib ko'ring.");
     }
   };
 
@@ -172,6 +194,14 @@ export const Cart: React.FC = () => {
         </div>
       )}
 
+      {showPayment && (
+        <PaymentModal
+          totalPrice={totalPrice}
+          onClose={() => setShowPayment(false)}
+          onConfirm={handleConfirmPayment}
+          isPending={isPending}
+        />
+      )}
     </Layout>
   );
 };
