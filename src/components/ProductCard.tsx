@@ -7,15 +7,16 @@ import { useFavorites, useToggleFavorite } from '../api/favorites';
 
 interface ProductCardProps {
   product: Product;
+  marketOverride?: any;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({ product, marketOverride }) => {
   const navigate = useNavigate();
   const { data: markets = [] } = useMarkets();
   const { data: favorites = [] } = useFavorites();
   const { mutate: toggleFavorite, isPending } = useToggleFavorite();
   
-  const market = markets.find((m: any) => m.id === product.market_id);
+  const market = marketOverride || markets.find((m: any) => m.id === product.market_id);
   const isFav = favorites.some((f: any) => f.product_id === product.id || f.id === product.id || f.product?.id === product.id);
 
   return (
