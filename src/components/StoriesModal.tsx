@@ -86,11 +86,18 @@ export const StoriesModal: React.FC<StoriesModalProps> = ({ stories, initialInde
 
       {/* Story Content */}
       <div className="flex-1 w-full h-full relative">
-        <img 
-          src={currentStory.images?.[0] || currentStory.image_url} 
-          alt={currentStory.title} 
-          className="w-full h-full object-cover bg-black"
-        />
+        {currentStory.content ? (
+          <div 
+            className="w-full h-full" 
+            dangerouslySetInnerHTML={{ __html: currentStory.content }} 
+          />
+        ) : (
+          <img 
+            src={currentStory.images?.[0] || currentStory.image_url} 
+            alt={currentStory.title} 
+            className="w-full h-full object-cover bg-black"
+          />
+        )}
       </div>
       
       {/* Action Button (Deeplink) */}
