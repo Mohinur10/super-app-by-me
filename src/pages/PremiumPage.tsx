@@ -57,13 +57,16 @@ export const PremiumPage: React.FC = () => {
         {/* Carousel */}
         <div className="relative mb-8 -mx-4 overflow-hidden">
           <div 
-            className="flex transition-transform duration-500 ease-in-out px-4 space-x-4"
-            style={{ transform: `translateX(-${currentCard * 90}%)` }}
+            className="flex transition-transform duration-500 ease-in-out px-4"
+            style={{ transform: `translateX(calc(-${currentCard * 85}% - ${currentCard * 1}rem))` }}
           >
             {cards.map((card, idx) => (
               <div 
                 key={idx} 
-                className="w-[85%] shrink-0 bg-gradient-to-br from-[#1c2e24] to-[#161618] rounded-2xl p-5 border border-[#198754]/30"
+                className={clsx(
+                  "w-[85%] shrink-0 bg-gradient-to-br from-[#1c2e24] to-[#161618] rounded-2xl p-5 border border-[#198754]/30",
+                  idx !== cards.length - 1 && "mr-4"
+                )}
               >
                 <div className="w-10 h-10 rounded-full bg-[#198754]/20 flex items-center justify-center mb-4 text-[#2bb673]">
                   <SearchIcon />
