@@ -19,6 +19,26 @@ export const Home: React.FC = () => {
   const [showQRScanner, setShowQRScanner] = useState(false);
   const [placeholderText, setPlaceholderText] = useState('');
   const [activeStoryIndex, setActiveStoryIndex] = useState<number | null>(null);
+  const [seenStories, setSeenStories] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    const saved = localStorage.getItem('savat_seen_stories');
+    if (saved) {
+      try {
+        setSeenStories(new Set(JSON.parse(saved)));
+      } catch (e) {
+        console.error('Failed to parse seen stories', e);
+      }
+    }
+  }, []);
+
+  const handleStoryClick = (index: number, id: string) => {
+    setActiveStoryIndex(index);
+    const newSeen = new Set(seenStories);
+    newSeen.add(id);
+    setSeenStories(newSeen);
+    localStorage.setItem('savat_seen_stories', JSON.stringify(Array.from(newSeen)));
+  };
   
   // Typewriter effect for search placeholder
   useEffect(() => {
@@ -108,10 +128,10 @@ export const Home: React.FC = () => {
             {stories.map((story, index) => (
               <div 
                 key={story.id}
-                onClick={() => setActiveStoryIndex(index)}
+                onClick={() => handleStoryClick(index, story.id)}
                 className="flex flex-col items-center space-y-1 cursor-pointer shrink-0 active:scale-95 transition-transform"
               >
-                <div className="w-[60px] h-[60px] rounded-full p-[2px] bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]">
+                <div className={`w-[60px] h-[60px] rounded-full p-[2px] ${seenStories.has(story.id) ? 'bg-[#3C3C3E]' : 'bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]'}`}>
                   <div className="w-full h-full rounded-full border-2 border-background overflow-hidden bg-surface flex items-center justify-center">
                     {story.image_url ? (
                       <img src={story.image_url} alt={story.title} className="w-full h-full object-cover" />

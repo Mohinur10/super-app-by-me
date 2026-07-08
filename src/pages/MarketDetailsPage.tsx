@@ -139,7 +139,9 @@ export const MarketDetailsPage: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="text-center text-muted py-10">Mahsulotlar topilmadi</div>
+          <div className="text-center text-muted py-8 bg-[#1C1C1E] rounded-xl">
+            {searchQuery ? "Qidiruvingiz bo'yicha mahsulot topilmadi" : "Mahsulot topilmadi"}
+          </div>
         )}
       </div>
 
