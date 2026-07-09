@@ -140,7 +140,7 @@ export const Cart: React.FC = () => {
                           <span className="text-xs text-muted mt-0.5 block">{item.product.brand}</span>
                         )}
                         <div className="flex items-end space-x-2 mt-1">
-                          <span className="text-[#2bb673] font-bold text-[15px]">
+                          <span className="text-white font-bold text-[15px]">
                             {item.product.price.toLocaleString()} {item.product.currency}
                           </span>
                           {item.product.discount_price && item.product.discount_price !== item.product.price && (

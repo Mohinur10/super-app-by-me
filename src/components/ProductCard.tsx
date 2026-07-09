@@ -75,12 +75,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, marketOverrid
               <div className="text-muted text-[11px] line-through mb-0.5">
                 {product.price.toLocaleString()} {product.currency}
               </div>
-              <div className="text-[#2bb673] font-bold text-[14px]">
+              <div className="text-white font-bold text-[14px]">
                 {product.discount_price.toLocaleString()} {product.currency}
               </div>
             </>
           ) : (
-            <div className="text-[#2bb673] font-bold text-[14px] mt-[18px]">
+            <div className="text-white font-bold text-[14px] mt-[18px]">
               {product.price.toLocaleString()} {product.currency}
             </div>
           )}

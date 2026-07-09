@@ -73,7 +73,7 @@ export const ProductDetail: React.FC = () => {
         </h1>
         
         <div className="flex items-end space-x-3 mb-6">
-          <span className="text-2xl font-bold text-[#2bb673]">
+          <span className="text-2xl font-bold text-white">
             {(product.discount_price || product.price).toLocaleString()} {product.currency}
           </span>
           {product.discount_price && product.discount_price < product.price && (
